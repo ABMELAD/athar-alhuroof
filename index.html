@@ -126,6 +126,38 @@ const body={message:"Update poetry library from Athar Al-Huroof",content:toBase6
 function discard(){if(!dirty)return alert("لا توجد تغييرات غير منشورة.");if(!confirm("سيتم إلغاء كل التعديلات المحلية والعودة إلى آخر نسخة تم تحميلها من GitHub. متابعة؟"))return;poems=JSON.parse(JSON.stringify(publishedSnapshot));dirty=false;renderAll();showStatus("publishStatus","تم التراجع عن التغييرات غير المنشورة.","ok");}
 function renderAll(){renderTabs();renderHome();renderAdmin();if(currentCategory)renderCategory(currentCategory);}
 $("adminOpen").onclick=()=>location.hash="/admin";$("categoryAdmin").onclick=()=>location.hash="/admin";$("backHome").onclick=()=>location.hash="/";$("adminBack").onclick=()=>location.hash="/";$("saveSettings").onclick=()=>{writeConfig();showStatus("connectionStatus","تم حفظ الإعدادات في هذا المتصفح.");};$("loadRemote").onclick=loadRemote;$("savePoem").onclick=savePoem;$("previewPoem").onclick=previewForm;$("clearForm").onclick=clearForm;$("publish").onclick=publish;$("discard").onclick=discard;
-(function init(){const c=readConfig();$("ghOwner").value=c.owner;$("ghRepo").value=c.repo;$("ghBranch").value=c.branch||"main";$("ghPath").value=c.path||"poems.json";$("ghToken").value=c.token;renderTabs();const initial=window.__INITIAL_POEMS__;poems=Array.isArray(initial)?initial:[];publishedSnapshot=JSON.parse(JSON.stringify(poems));renderAll();window.addEventListener("hashchange",route);route();})();
+async function loadPublicPoems(){
+  try {
+    const response = await fetch("./poems.json?ts=" + Date.now(), {
+      cache: "no-store"
+    });
+
+    if (!response.ok) throw new Error("تعذر تحميل القصائد");
+
+    const data = await response.json();
+    poems = Array.isArray(data) ? data : (data.poems || []);
+  } catch (e) {
+    poems = [];
+    console.error(e);
+  }
+
+  publishedSnapshot = JSON.parse(JSON.stringify(poems));
+  dirty = false;
+  renderAll();
+  route();
+}
+
+(function init(){
+  const c = readConfig();
+  $("ghOwner").value = c.owner;
+  $("ghRepo").value = c.repo;
+  $("ghBranch").value = c.branch || "main";
+  $("ghPath").value = c.path || "poems.json";
+  $("ghToken").value = c.token;
+
+  renderTabs();
+  window.addEventListener("hashchange", route);
+  loadPublicPoems();
+})();
 </script>
 </body></html>
