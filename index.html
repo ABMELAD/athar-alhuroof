@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#180d12">
+<title>أثر الحروف | مكتبة الشعر</title>
+<style>
+:root{--bg:#120b0f;--panel:#1d1218;--panel2:#261720;--wine:#6f263f;--wine2:#9b3b5c;--gold:#d8b879;--text:#f4e9e9;--muted:#bcaab0;--line:#49303a;--danger:#c65a62;--ok:#72b89a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#301622 0,#120b0f 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand h1{margin:0;color:var(--gold);font-family:Georgia,serif;font-size:clamp(28px,5vw,44px);letter-spacing:1px}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:10px;cursor:pointer;font:inherit;transition:.2s}
+button:hover,.btn:hover{border-color:var(--gold);transform:translateY(-1px)}button.primary{background:linear-gradient(135deg,var(--wine),#4a1b2d);border-color:var(--wine2)}button.danger{border-color:#71343b;color:#ffc2c5}button.good{border-color:#356a55;color:#b8f0d4}
+.hero{text-align:center;padding:45px 15px 35px}.hero .ornament{color:var(--gold);font-size:24px}.hero h2{font-size:clamp(23px,4vw,36px);margin:8px 0;color:#f6e8df}.hero p{color:var(--muted);margin:0 auto;max-width:650px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 15px}.section-title h2{margin:0;color:var(--gold);font-size:22px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:25px 0}
+.tab{padding:18px 12px;text-align:center;border:1px solid var(--line);background:linear-gradient(145deg,#281822,#1a1117);border-radius:14px;cursor:pointer}
+.tab strong{display:block;color:var(--gold);font-size:18px}.tab small{color:var(--muted)}
+.tab:hover{border-color:var(--gold);background:#34202b}
+.poems{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.poem{background:linear-gradient(145deg,var(--panel),#190f15);border:1px solid var(--line);border-radius:14px;padding:18px}
+.poem h3{margin:0 0 8px;color:var(--gold);font-size:19px}.poem .preview{white-space:pre-line;color:#eadde0;max-height:120px;overflow:hidden}.meta{color:var(--muted);font-size:12px;margin-top:12px}
+.poem-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.poem-actions button{font-size:13px;padding:6px 11px}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0}.page-head h2{margin:0;color:var(--gold)}
+.hidden{display:none!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:18px 0}
+label{display:block;color:var(--gold);margin:10px 0 5px}input,textarea,select{width:100%;background:#100a0e;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:12px;font:inherit}
+textarea{min-height:220px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.status{padding:11px 14px;border-radius:10px;background:#21171d;color:var(--muted);margin:12px 0;border:1px solid var(--line);font-size:13px}.status.ok{color:#b8f0d4;border-color:#356a55}.status.err{color:#ffc2c5;border-color:#71343b}
+footer{text-align:center;color:var(--muted);padding:35px 10px 20px;font-size:13px}
+.modal-backdrop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5}.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:#1b1117;border:1px solid var(--gold);border-radius:15px;padding:22px}.modal h2{color:var(--gold);margin-top:0}
+.poem-full{white-space:pre-wrap;text-align:center;font-size:19px;line-height:2.2;padding:20px 5px}
+@media(max-width:600px){.wrap{padding:14px}.grid2{grid-template-columns:1fr}header{align-items:flex-start}.hero{padding:30px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="brand" href="#/"><h1>أثر الحروف</h1><p>حين تترك الكلمات أثراً لا يمحوه الزمن</p></a>
+ <button id="adminOpen" class="primary">إدارة المكتبة</button>
+</header>
+<main id="homePage">
+ <section class="hero"><div class="ornament">✦ ✧ ✦</div><h2>هنا تسكن القصائد</h2><p>مساحة للكلمة الجميلة، تحفظ الشعر وتمنح الحروف حياة أخرى.</p></section>
+ <div class="section-title"><h2>أبواب المكتبة</h2></div>
+ <nav id="categoryTabs" class="tabs"></nav>
+ <div class="section-title"><h2>أحدث القصائد</h2></div>
+ <section id="latestPoems" class="poems"></section>
+</main>
+<main id="categoryPage" class="hidden">
+ <div class="page-head"><div><button id="backHome">← الرئيسية</button><h2 id="categoryTitle" style="display:inline-block;margin-right:12px"></h2></div><div class="toolbar"><button id="categoryAdmin" class="primary">إدارة القصائد</button></div></div>
+ <section id="categoryPoems" class="poems"></section>
+</main>
+<main id="adminPage" class="hidden">
+ <div class="page-head"><div><button id="adminBack">← العودة للموقع</button><h2 style="display:inline-block;margin-right:12px">لوحة إدارة المكتبة</h2></div></div>
+ <div class="panel">
+  <h3 style="color:var(--gold);margin-top:0">اتصال GitHub والنشر</h3>
+  <p style="color:var(--muted);font-size:13px">أدخِل بيانات المستودع مرة واحدة. رمز الوصول يُحفظ محلياً في هذا المتصفح فقط. لا تشاركه مع أحد.</p>
+  <div class="grid2">
+   <div><label>اسم المستخدم على GitHub</label><input id="ghOwner" placeholder="مثلاً: username"></div>
+   <div><label>اسم المستودع</label><input id="ghRepo" placeholder="مثلاً: athar-alhuroof"></div>
+   <div><label>الفرع</label><input id="ghBranch" value="main"></div>
+   <div><label>مسار ملف القصائد</label><input id="ghPath" value="poems.json"></div>
+  </div>
+  <label>GitHub Personal Access Token</label><input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off">
+  <div class="toolbar" style="margin-top:12px"><button id="saveSettings">حفظ الإعدادات</button><button id="loadRemote">تحميل آخر نسخة من GitHub</button></div>
+  <div id="connectionStatus" class="status">لم يتم الاتصال بعد.</div>
+ </div>
+ <div class="panel">
+  <div class="section-title" style="margin-top:0"><h3 style="margin:0;color:var(--gold)">إضافة / تعديل قصيدة</h3><button id="clearForm">قصيدة جديدة</button></div>
+  <input id="poemId" type="hidden">
+  <label>عنوان القصيدة</label><input id="poemTitle" placeholder="عنوان القصيدة">
+  <label>القسم</label><select id="poemCategory"></select>
+  <label>نص القصيدة</label><textarea id="poemText" placeholder="اكتب أبيات القصيدة هنا..."></textarea>
+  <div class="toolbar" style="margin-top:12px"><button id="savePoem" class="primary">حفظ التعديل محلياً</button><button id="previewPoem">معاينة</button></div>
+  <div class="status">الحفظ المحلي لا ينشر التغييرات. اضغط «نشر التغييرات» بعد الانتهاء لإرسال النسخة إلى GitHub.</div>
+ </div>
+ <div class="panel">
+  <div class="section-title" style="margin-top:0"><h3 style="margin:0;color:var(--gold)">القصائد المحفوظة</h3><span id="poemCount" class="meta"></span></div>
+  <div id="adminPoems" class="poems"></div>
+  <div class="toolbar" style="margin-top:18px"><button id="publish" class="primary">نشر التغييرات على الموقع</button><button id="discard">التراجع عن التغييرات غير المنشورة</button></div>
+  <div id="publishStatus" class="status">لا توجد عملية نشر حالياً.</div>
+ </div>
+</main>
+<footer>أثر الحروف · مكتبة الشعر العربي</footer>
+</div>
+<div id="modalHost"></div>
+<script>
+const CATEGORIES = [
+ {id:"jahili",name:"جاهلي",desc:"من عيون الشعر الجاهلي"},
+ {id:"ghazal",name:"غزليات",desc:"الحب والاشتياق"},
+ {id:"dini",name:"دينيات",desc:"المديح والروحانيات"},
+ {id:"wijdani",name:"وجدانيات",desc:"التأمل والمشاعر"},
+ {id:"ritha",name:"مراثي",desc:"الرثاء والوفاء"},
+ {id:"misc",name:"منوعات",desc:"قصائد متنوعة"}
+];
+const $=id=>document.getElementById(id);
+let poems=[],publishedSnapshot=[],remoteSha=null,dirty=false,currentCategory=null;
+const cfgKeys=["owner","repo","branch","path","token"];
+function readConfig(){return Object.fromEntries(cfgKeys.map(k=>[k,localStorage.getItem("athar_"+k)||""]));}
+function writeConfig(){const c={owner:$("ghOwner").value.trim(),repo:$("ghRepo").value.trim(),branch:$("ghBranch").value.trim()||"main",path:$("ghPath").value.trim()||"poems.json",token:$("ghToken").value.trim()};cfgKeys.forEach(k=>localStorage.setItem("athar_"+k,c[k]));return c;}
+function showStatus(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="status "+type;}
+function catName(id){return CATEGORIES.find(c=>c.id===id)?.name||"منوعات";}
+function safe(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setDirty(){dirty=true;showStatus("publishStatus","هناك تغييرات غير منشورة. اضغط نشر التغييرات لحفظها على GitHub.");}
+function renderTabs(){$("categoryTabs").innerHTML=CATEGORIES.map(c=>`<a class="tab" href="#/category/${c.id}"><strong>${c.name}</strong><small>${c.desc}</small></a>`).join("");$("poemCategory").innerHTML=CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");}
+function poemCard(p,admin=false){return `<article class="poem"><h3>${safe(p.title)}</h3><div class="preview">${safe(p.text)}</div><div class="meta">${catName(p.category)}</div><div class="poem-actions"><button onclick="viewPoem('${p.id}')">قراءة القصيدة</button>${admin?`<button onclick="editPoem('${p.id}')">تعديل</button><button class="danger" onclick="deletePoem('${p.id}')">حذف</button>`:""}</div></article>`;}
+function renderHome(){$("latestPoems").innerHTML=poems.slice().reverse().slice(0,6).map(p=>poemCard(p)).join("")||'<p class="meta">لا توجد قصائد منشورة بعد.</p>';}
+function renderCategory(id){currentCategory=id;const c=CATEGORIES.find(x=>x.id===id);$("categoryTitle").textContent=c?.name||"القسم";const list=poems.filter(p=>p.category===id);$("categoryPoems").innerHTML=list.map(p=>poemCard(p)).join("")||'<p class="meta">لا توجد قصائد في هذا القسم حالياً.</p>';}
+function renderAdmin(){$("adminPoems").innerHTML=poems.map(p=>poemCard(p,true)).join("")||'<p class="meta">لا توجد قصائد محفوظة.</p>';$("poemCount").textContent=`${poems.length} قصيدة`;}
+function showPage(which){["homePage","categoryPage","adminPage"].forEach(id=>$(id).classList.toggle("hidden",id!==which));}
+function route(){const h=location.hash||"#/";if(h.startsWith("#/category/")){renderCategory(h.split("/")[2]);showPage("categoryPage");}else if(h==="#/admin"){showPage("adminPage");renderAdmin();}else showPage("homePage");}
+function viewPoem(id){const p=poems.find(x=>x.id===id);if(!p)return;$("modalHost").innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><button onclick="$('modalHost').innerHTML=''" style="float:left">إغلاق</button><h2>${safe(p.title)}</h2><div class="meta">${catName(p.category)}</div><div class="poem-full">${safe(p.text)}</div></div></div>`;}
+function editPoem(id){const p=poems.find(x=>x.id===id);if(!p)return;$("poemId").value=p.id;$("poemTitle").value=p.title;$("poemCategory").value=p.category;$("poemText").value=p.text;window.scrollTo({top:0,behavior:"smooth"});}
+function deletePoem(id){const p=poems.find(x=>x.id===id);if(!p)return;if(!confirm(`هل تريد حذف قصيدة «${p.title}»؟\nلن يصبح الحذف نهائياً على الموقع العام إلا بعد النشر.`))return;poems=poems.filter(x=>x.id!==id);setDirty();renderAdmin();renderHome();if(currentCategory)renderCategory(currentCategory);}
+function clearForm(){$("poemId").value="";$("poemTitle").value="";$("poemCategory").value=CATEGORIES[0].id;$("poemText").value="";}
+function savePoem(){const title=$("poemTitle").value.trim(),text=$("poemText").value.trim(),category=$("poemCategory").value,id=$("poemId").value;if(!title||!text){alert("أدخل عنوان القصيدة ونصها أولاً.");return;}if(id){const p=poems.find(x=>x.id===id);if(p)Object.assign(p,{title,text,category});}else poems.push({id:crypto.randomUUID(),title,text,category,createdAt:new Date().toISOString()});setDirty();renderAdmin();renderHome();clearForm();}
+function previewForm(){const title=$("poemTitle").value.trim()||"قصيدة بلا عنوان",text=$("poemText").value||"لا يوجد نص للمعاينة";$("modalHost").innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)this.innerHTML=''"><div class="modal"><button onclick="$('modalHost').innerHTML=''" style="float:left">إغلاق</button><h2>${safe(title)}</h2><div class="poem-full">${safe(text)}</div></div></div>`;}
+function toBase64Unicode(str){return btoa(unescape(encodeURIComponent(str)));}
+function fromBase64Unicode(str){return decodeURIComponent(escape(atob(str.replace(/\n/g,""))));}
+async function githubRequest(url,token,options={}){const r=await fetch(url,{...options,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json",...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.message||`GitHub error ${r.status}`);return data;}
+async function loadRemote(){const c=writeConfig();if(!c.owner||!c.repo||!c.token){showStatus("connectionStatus","أكمل اسم المستخدم والمستودع ورمز الوصول أولاً.","err");return;}showStatus("connectionStatus","جارٍ تحميل القصائد من GitHub...");try{const url=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(c.branch)}`;const data=await githubRequest(url,c.token);remoteSha=data.sha;const parsed=JSON.parse(fromBase64Unicode(data.content));poems=Array.isArray(parsed)?parsed:(parsed.poems||[]);publishedSnapshot=JSON.parse(JSON.stringify(poems));dirty=false;renderAll();showStatus("connectionStatus",`تم الاتصال وتحميل ${poems.length} قصيدة بنجاح. نسخة GitHub هي المعتمدة الآن.`,"ok");showStatus("publishStatus","لا توجد تغييرات غير منشورة.","ok");}catch(e){showStatus("connectionStatus","تعذر التحميل: "+e.message,"err");}}
+async function publish(){const c=writeConfig();if(!c.owner||!c.repo||!c.token){showStatus("publishStatus","أدخل إعدادات GitHub ورمز الوصول أولاً.","err");return;}if(!dirty){showStatus("publishStatus","لا توجد تغييرات جديدة للنشر.","ok");return;}const btn=$("publish");btn.disabled=true;showStatus("publishStatus","جارٍ إرسال النسخة الجديدة إلى GitHub...");try{const path=c.path.split("/").map(encodeURIComponent).join("/");const url=`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${path}`;let sha=remoteSha;if(!sha){try{const old=await githubRequest(url+"?ref="+encodeURIComponent(c.branch),c.token);sha=old.sha;}catch(e){if(!String(e.message).includes("Not Found"))throw e;}}
+const body={message:"Update poetry library from Athar Al-Huroof",content:toBase64Unicode(JSON.stringify(poems,null,2)),branch:c.branch};if(sha)body.sha=sha;const result=await githubRequest(url,c.token,{method:"PUT",body:JSON.stringify(body)});remoteSha=result.content.sha;publishedSnapshot=JSON.parse(JSON.stringify(poems));dirty=false;showStatus("publishStatus","تم النشر بنجاح على GitHub. قد يستغرق تحديث GitHub Pages دقيقة أو دقيقتين.","ok");showStatus("connectionStatus","الاتصال ناجح وآخر نسخة محفوظة على GitHub.","ok");}catch(e){showStatus("publishStatus","فشل النشر: "+e.message+" — لم نعتبر التغييرات منشورة.","err");}finally{btn.disabled=false;}}
+function discard(){if(!dirty)return alert("لا توجد تغييرات غير منشورة.");if(!confirm("سيتم إلغاء كل التعديلات المحلية والعودة إلى آخر نسخة تم تحميلها من GitHub. متابعة؟"))return;poems=JSON.parse(JSON.stringify(publishedSnapshot));dirty=false;renderAll();showStatus("publishStatus","تم التراجع عن التغييرات غير المنشورة.","ok");}
+function renderAll(){renderTabs();renderHome();renderAdmin();if(currentCategory)renderCategory(currentCategory);}
+$("adminOpen").onclick=()=>location.hash="/admin";$("categoryAdmin").onclick=()=>location.hash="/admin";$("backHome").onclick=()=>location.hash="/";$("adminBack").onclick=()=>location.hash="/";$("saveSettings").onclick=()=>{writeConfig();showStatus("connectionStatus","تم حفظ الإعدادات في هذا المتصفح.");};$("loadRemote").onclick=loadRemote;$("savePoem").onclick=savePoem;$("previewPoem").onclick=previewForm;$("clearForm").onclick=clearForm;$("publish").onclick=publish;$("discard").onclick=discard;
+(function init(){const c=readConfig();$("ghOwner").value=c.owner;$("ghRepo").value=c.repo;$("ghBranch").value=c.branch||"main";$("ghPath").value=c.path||"poems.json";$("ghToken").value=c.token;renderTabs();const initial=window.__INITIAL_POEMS__;poems=Array.isArray(initial)?initial:[];publishedSnapshot=JSON.parse(JSON.stringify(poems));renderAll();window.addEventListener("hashchange",route);route();})();
+</script>
+</body></html>
